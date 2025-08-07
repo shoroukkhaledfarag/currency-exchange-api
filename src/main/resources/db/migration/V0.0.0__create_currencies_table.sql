@@ -1,0 +1,4 @@
+CREATE TABLE currencies (
+    id BIGSERIAL PRIMARY KEY,
+    code VARCHAR(10) NOT NULL UNIQUE
+);

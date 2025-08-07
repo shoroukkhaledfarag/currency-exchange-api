@@ -1,13 +1,21 @@
 package com.sanadfinance.currency_exchange;
 
-import org.junit.jupiter.api.Test;
+import org.flywaydb.core.Flyway;
+import org.junit.jupiter.api.BeforeEach;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 
 @SpringBootTest
-class CurrencyExchangeApplicationTests {
+@ActiveProfiles("test")
+public class CurrencyExchangeApplicationTests {
 
-	@Test
-	void contextLoads() {
-	}
+    @Autowired
+    private Flyway flyway;
 
+    @BeforeEach
+    void setupDatabase() {
+        flyway.clean();
+        flyway.migrate();
+    }
 }
